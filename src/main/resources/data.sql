@@ -65,3 +65,12 @@ INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score,
 INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score, away_score) VALUES (3, 4, '2026-06-16 20:00:00', 'SCHEDULED', 0, 0);
 INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score, away_score) VALUES (7, 8, '2026-06-17 19:00:00', 'SCHEDULED', 0, 0);
 
+-- WatchEvent Sample Data 
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (1, 'Toronto Opening Match Party', 'Downtown Toronto Sports Bar', '2026-08-01 17:00:00', 120, 1);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (2, 'Canada Supporters Night', 'Maple Leaf Pub Toronto', '2026-08-02 18:30:00', 80, 1);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (3, 'Mexico Fan Fiesta', 'Mexico City Community Hall', '2026-08-03 19:00:00', 200, 2);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (4, 'Small Group Watch Party', 'North York Cafe', '2026-08-04 18:00:00', 20, 2);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (5, 'Weekend World Cup Party', 'Toronto Waterfront Lounge', '2026-08-05 19:30:00', 150, 3);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (6, 'Brazil Supporters Meetup', 'Scarborough Sports Club', '2026-08-06 18:00:00', 60, 3);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (7, 'Family Watch Event', 'Mississauga Community Centre', '2026-08-07 17:30:00', 45, 1);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (8, 'Finals Preview Party', 'Downtown Toronto Arena', '2026-08-08 20:00:00', 300, 2);
