@@ -1,16 +1,24 @@
 package com.cpan228.World.Cup.Event.Hub.controllers;
 
 import com.cpan228.World.Cup.Event.Hub.model.Match;
+import com.cpan228.World.Cup.Event.Hub.model.Team;
 import com.cpan228.World.Cup.Event.Hub.model.WatchEvent;
 import com.cpan228.World.Cup.Event.Hub.service.MatchService;
 import com.cpan228.World.Cup.Event.Hub.service.WatchEventService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.Arrays;
 
 @Controller
 public class WatchEventController {
@@ -47,8 +55,55 @@ public class WatchEventController {
     }
 
     @GetMapping("/events")
-    public String displayEvents(Model model) {
-        model.addAttribute("events", watchEventService.getWatchEvents());
+    public String displayEvents(Model model,
+                                @RequestParam(defaultValue = "0") int page,
+                                @RequestParam(defaultValue = "5") int size,
+                                @RequestParam(defaultValue = "id") String sort,
+                                @RequestParam(defaultValue = "ASC") String direction,
+                                @RequestParam(required = false) String search,
+                                @RequestParam(defaultValue = "all") String filterType
+    ) {
+
+        Sort.Direction sortDir = Sort.Direction.fromString(direction);
+
+        String[] sortValues = {"id", "title", "venue", "capacity", "eventTime"};
+        if (!Arrays.asList(sortValues).contains(sort)) {
+            sort = "id";
+        }
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortDir, sort));
+
+        Page<WatchEvent> eventPage;
+
+        if (filterType.equalsIgnoreCase("title") && search != null && !search.trim().isEmpty()) {
+            eventPage = watchEventService.searchByTitle(search.trim(), pageable);
+        } else if (filterType.equalsIgnoreCase("capacity") && search != null && !search.trim().isEmpty()) {
+            int capacity = 0;
+            try {
+                capacity = Integer.parseInt(search.trim());
+            } catch (Exception e) {
+            }
+            eventPage = watchEventService.searchByCapacity(capacity, pageable);
+        } else if (filterType.equalsIgnoreCase("largest")) {
+            eventPage = watchEventService.searchLargest(pageable);
+        } else if (filterType.equalsIgnoreCase("venueCapacity") && search != null && !search.trim().isEmpty()) {
+            eventPage = watchEventService.searchByVenueCapacity(search.trim(), 20, pageable);
+        } else {
+            eventPage = watchEventService.findAll(pageable);
+        }
+
+        model.addAttribute("events", eventPage.getContent());
+        model.addAttribute("totalPages", eventPage.getTotalPages());
+        model.addAttribute("totalElements", eventPage.getTotalElements());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("pageSize", size);
+        model.addAttribute("hasPrevious", eventPage.hasPrevious());
+        model.addAttribute("hasNext", eventPage.hasNext());
+        model.addAttribute("search", search);
+        model.addAttribute("sort", sort);
+        model.addAttribute("direction", direction);
+        model.addAttribute("filterType", filterType);
+
         return "events";
     }
 }

@@ -47,11 +47,61 @@
         </div>
     </div>
 
+    <div class="card border-0 shadow-sm p-4 mb-4 bg-light">
+        <form method="get" action="/events" class="row g-3 align-items-end">
+            <input type="hidden" name="size" th:value="${pageSize}"/>
+
+            <div class="col-md-4">
+                <label for="search" class="form-label fw-bold text-muted small">Search Term</label>
+                <input type="text" id="search" name="search" th:value="${search}" class="form-control"
+                       placeholder="Enter keyword or rank threshold...">
+            </div>
+
+            <div class="col-md-2">
+                <label for="filterType" class="form-label fw-bold text-muted small">Filter By</label>
+                <select id="filterType" name="filterType" class="form-select">
+                    <option value="all" th:selected="${filterType == 'all'}">All Events</option>
+                    <option value="title" th:selected="${filterType == 'title'}">By Title (ignore case)</option>
+                    <option value="capacity" th:selected="${filterType == 'capacity'}">By Capacity</option>
+                    <option value="largest" th:selected="${filterType == 'largest'}">By Largest Event</option>
+                    <option value="venueCapacity" th:selected="${filterType == 'venueCapacity'}">By Venue Capacity
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label for="sort" class="form-label fw-bold text-muted small">Sort By</label>
+                <select id="sort" name="sort" class="form-select">
+                    <option value="id" th:selected="${sort == 'id'}">By Id</option>
+                    <option value="title" th:selected="${sort == 'title'}">By Title (ignore case)</option>
+                    <option value="venue" th:selected="${sort == 'venue'}">By Venue</option>
+                    <option value="capacity" th:selected="${sort == 'capacity'}">By Capacity</option>
+                    <option value="eventTime" th:selected="${sort == 'eventTime'}">By Event Time
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-1">
+                <label for="direction" class="form-label fw-bold text-muted small">Direction</label>
+                <select id="direction" name="direction" class="form-select">
+                    <option value="ASC" th:selected="${direction == 'ASC'}">ASC</option>
+                    <option value="DESC" th:selected="${direction == 'DESC'}">DESC</option>
+
+                </select>
+            </div>
+
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-success fw-bold flex-grow-1">Search</button>
+                <a href="/events" class="btn btn-outline-secondary fw-bold flex-grow-1">Reset</a>
+            </div>
+        </form>
+    </div>
+
     <!-- Empty State -->
     <div th:if="${#lists.isEmpty(events)}" class="text-center my-5 p-5 bg-white rounded-3 shadow-sm">
         <div class="fs-1 mb-3">📢</div>
-        <h3 class="fw-bold text-dark">No Watch Events Yet</h3>
-        <p class="text-muted">Be the first to host a watch event for an upcoming match!</p>
+        <h3 class="fw-bold text-dark">No Watch Events Found</h3>
+        <p class="text-muted">Host a watch event for an upcoming match!</p>
         <a th:href="@{/create-event}" class="btn btn-success fw-bold px-4 mt-2">Host an Event</a>
     </div>
 
@@ -60,7 +110,7 @@
         <div class="col-12" th:each="event : ${events}">
             <div class="card event-card p-4">
                 <div class="row align-items-center">
-                    
+
                     <!-- Event Info -->
                     <div class="col-md-5 mb-3 mb-md-0">
                         <h3 th:text="${event.title}" class="fw-bold text-dark mb-2">Watch Party</h3>
@@ -68,10 +118,12 @@
                             📍 <span th:text="${event.venue}" class="fw-semibold">Venue</span>
                         </div>
                         <div class="text-muted mb-1">
-                            📅 <span th:text="${#temporals.format(event.eventTime, 'dd/MM/yyyy HH:mm')}" class="fw-semibold">Time</span>
+                            📅 <span th:text="${#temporals.format(event.eventTime, 'dd/MM/yyyy HH:mm')}"
+                                    class="fw-semibold">Time</span>
                         </div>
                         <div class="text-muted">
-                            👥 Capacity: <span th:text="${event.capacity}" class="badge bg-secondary fw-bold">0</span> guests
+                            👥 Capacity: <span th:text="${event.capacity}" class="badge bg-secondary fw-bold">0</span>
+                            guests
                         </div>
                     </div>
 
@@ -83,24 +135,78 @@
                         <div class="d-flex align-items-center gap-3 py-2">
                             <!-- Home Team -->
                             <div class="d-flex align-items-center gap-2">
-                                <img th:src="${event.match.homeTeam.flagUrl}" th:alt="${event.match.homeTeam.name}" class="team-flag">
+                                <img th:src="${event.match.homeTeam.flagUrl}" th:alt="${event.match.homeTeam.name}"
+                                     class="team-flag">
                                 <span th:text="${event.match.homeTeam.name}" class="fw-bold text-dark fs-5">USA</span>
                             </div>
                             <span class="text-danger fw-bold fs-5">VS</span>
                             <!-- Away Team -->
                             <div class="d-flex align-items-center gap-2">
-                                <img th:src="${event.match.awayTeam.flagUrl}" th:alt="${event.match.awayTeam.name}" class="team-flag">
-                                <span th:text="${event.match.awayTeam.name}" class="fw-bold text-dark fs-5">Canada</span>
+                                <img th:src="${event.match.awayTeam.flagUrl}" th:alt="${event.match.awayTeam.name}"
+                                     class="team-flag">
+                                <span th:text="${event.match.awayTeam.name}"
+                                      class="fw-bold text-dark fs-5">Canada</span>
                             </div>
                         </div>
                         <div class="text-muted small">
-                            Match scheduled for: <span th:text="${#temporals.format(event.match.matchTime, 'dd/MM/yyyy HH:mm')}">Time</span>
+                            Match scheduled for: <span
+                                th:text="${#temporals.format(event.match.matchTime, 'dd/MM/yyyy HH:mm')}">Time</span>
                         </div>
                     </div>
 
                 </div>
             </div>
         </div>
+    </div>
+
+    <div th:if="${totalPages > 0}"
+         class="d-flex flex-column flex-sm-row justify-content-between align-items-center mt-2 mb-5 gap-3">
+        <!-- Display Paging Info -->
+        <div class="text-muted small">
+            Page <span class="fw-bold" th:text="${currentPage + 1}">1</span> of
+            <span class="fw-bold" th:text="${totalPages}">1</span>
+            (<span th:text="${totalElements}">0</span> total events)
+        </div>
+
+        <!-- Navigation Buttons -->
+        <nav aria-label="Event pagination">
+            <ul class="pagination pagination-sm mb-0">
+                <!-- First Page -->
+                <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/events(page=0, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}">First</a>
+                </li>
+
+                <!-- Previous Page -->
+                <li class="page-item" th:classappend="${!hasPrevious} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/events(page=${currentPage - 1}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}">Previous</a>
+                </li>
+
+                <!-- Page Numbers -->
+                <th:block th:if="${totalPages > 0}">
+                    <li class="page-item" th:each="p : ${#numbers.sequence(0, totalPages - 1)}"
+                        th:classappend="${p == currentPage} ? 'active'"
+                        th:if="${p >= currentPage - 2 && p <= currentPage + 2}">
+                        <a class="page-link"
+                           th:href="@{/events(page=${p}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}"
+                           th:text="${p + 1}">1</a>
+                    </li>
+                </th:block>
+
+                <!-- Next Page -->
+                <li class="page-item" th:classappend="${!hasNext} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/events(page=${currentPage + 1}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}">Next</a>
+                </li>
+
+                <!-- Last Page -->
+                <li class="page-item" th:classappend="${currentPage == totalPages - 1} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/events(page=${totalPages - 1}, size=${pageSize}, sort=${sort}, direction=${direction}, search=${search}, filterType=${filterType})}">Last</a>
+                </li>
+            </ul>
+        </nav>
     </div>
 </div>
 
