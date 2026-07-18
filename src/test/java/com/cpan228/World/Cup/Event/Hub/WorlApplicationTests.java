@@ -1,6 +1,7 @@
 package com.cpan228.World.Cup.Event.Hub;
 
 import com.cpan228.World.Cup.Event.Hub.controllers.WatchEventController;
+import com.cpan228.World.Cup.Event.Hub.repository.WatchEventRepository;
 import com.cpan228.World.Cup.Event.Hub.service.MatchService;
 import com.cpan228.World.Cup.Event.Hub.service.WatchEventService;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,19 +25,22 @@ class WorlApplicationTests {
     @Mock
     private MatchService matchService;
 
+    @Mock
+    private WatchEventRepository watchEventRepository;
+
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        WatchEventController controller = new WatchEventController(watchEventService, matchService);
-        
+        WatchEventController controller = new WatchEventController(watchEventRepository, matchService,
+                watchEventService);
+
         LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
         validator.afterPropertiesSet();
-        
-        org.springframework.web.servlet.view.InternalResourceViewResolver viewResolver = 
-                new org.springframework.web.servlet.view.InternalResourceViewResolver();
+
+        org.springframework.web.servlet.view.InternalResourceViewResolver viewResolver = new org.springframework.web.servlet.view.InternalResourceViewResolver();
         viewResolver.setPrefix("/templates/");
         viewResolver.setSuffix(".html");
-        
+
         mockMvc = MockMvcBuilders.standaloneSetup(controller)
                 .setValidator(validator)
                 .setViewResolvers(viewResolver)
