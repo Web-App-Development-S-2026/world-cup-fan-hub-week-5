@@ -65,3 +65,16 @@ INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score,
 INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score, away_score) VALUES (3, 4, '2026-06-16 20:00:00', 'SCHEDULED', 0, 0);
 INSERT INTO MATCHES (home_team_id, away_team_id, match_time, status, home_score, away_score) VALUES (7, 8, '2026-06-17 19:00:00', 'SCHEDULED', 0, 0);
 
+-- Seed watch events
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (1, 'Match Event Dinner-1', 'Sports Cafe', '2026-06-15 17:30:00', 90, 1);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (2, 'Watch Party-1', 'Arena', '2026-06-15 17:45:00', 50, 1);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (3, 'Night Knight Watch Match-1', 'Centre des Sports', '2026-06-16 20:00:00', 150, 2);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (4, 'Match Event Dinner-2', 'Sports Cafe', '2026-06-16 20:00:00', 90, 2);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (5, 'Watch Party-2', 'Arena', '2026-06-16 20:00:00', 50, 2);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (6, 'Night Knight Watch Match-2', 'Centre des Sports', '2026-06-15 18:00:00', 150, 1);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (7, 'Match Event Dinner-3', 'Sports Cafe', '2026-06-17 19:00:00', 90, 3);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (8, 'Watch Party-3', 'Arena', '2026-06-17 19:00:00', 50, 3);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (9, 'Night Knight Watch Match-3', 'Centre des Sports', '2026-06-17 19:00:00', 150, 3);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (10, 'Match Event Dinner-4', 'Downtown Sports Centre', '2026-06-15 18:00:00', 40, 1);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (11, 'Watch Party-4', 'Downtown Sports Centre', '2026-06-16 20:00:00', 40, 2);
+INSERT INTO WATCH_EVENTS (id, title, venue, event_time, capacity, match_id) VALUES (12, 'Night Knight Watch Match-4', 'Downtown Sports Centre', '2026-06-17 19:00:00', 40, 3);
