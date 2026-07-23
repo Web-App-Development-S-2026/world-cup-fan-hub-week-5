@@ -2,7 +2,6 @@ package com.cpan228.World.Cup.Event.Hub.controllers;
 
 import com.cpan228.World.Cup.Event.Hub.model.Team;
 import com.cpan228.World.Cup.Event.Hub.service.TeamService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

@@ -1,14 +1,13 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
 import com.cpan228.World.Cup.Event.Hub.model.Team;
-import com.cpan228.World.Cup.Event.Hub.repository.TeamRepositoryJDC;
 import com.cpan228.World.Cup.Event.Hub.repository.TeamRepositoryJpa;
 import lombok.Getter;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
+
 import java.util.List;
 
 @Service
