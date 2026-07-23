@@ -13,6 +13,7 @@ import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import com.cpan228.World.Cup.Event.Hub.repository.WatchEventRepository;
 
 class WorlApplicationTests {
 
@@ -24,10 +25,13 @@ class WorlApplicationTests {
     @Mock
     private MatchService matchService;
 
+    @Mock
+    private WatchEventRepository watchEventRepository;
+
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        WatchEventController controller = new WatchEventController(watchEventService, matchService);
+        WatchEventController controller = new WatchEventController(watchEventService, matchService, watchEventRepository);
         
         LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
         validator.afterPropertiesSet();
