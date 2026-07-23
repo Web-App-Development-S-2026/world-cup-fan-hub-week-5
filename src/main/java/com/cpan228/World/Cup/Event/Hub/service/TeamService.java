@@ -15,45 +15,45 @@ import java.util.List;
 @Getter
 public class TeamService {
 
-    private List<Team> teams;
+  private List<Team> teams;
 
-    private TeamRepositoryJpa repo;
+  private TeamRepositoryJpa repo;
 
-    public TeamService(TeamRepositoryJpa repo) {
-        this.repo = repo;
-    }
+  public TeamService(TeamRepositoryJpa repo) {
+    this.repo = repo;
+  }
 
-    public Team getTeamById(Long id) {
-        return repo.findById(id).orElse(null);
-    }
+  public Team getTeamById(Long id) {
+    return repo.findById(id).orElse(null);
+  }
 
-    public List<Team> getTeams() {
+  public List<Team> getTeams() {
 
-        return repo.findAll();
+    return repo.findAll();
 
-    }
+  }
 
-    // Custom methods
+  // Custom methods
 
-    public Page<Team> getTeams(Pageable pageable) {
+  public Page<Team> getTeams(Pageable pageable) {
 
-        return repo.findAll(pageable);
-    }
+    return repo.findAll(pageable);
+  }
 
-    public Page<Team> searchByNameIgnoringCase(String str, Pageable pageable) {
-        return repo.findByNameContainingIgnoreCase(str, pageable);
-    }
+  public Page<Team> searchByNameIgnoringCase(String str, Pageable pageable) {
+    return repo.findByNameContainingIgnoreCase(str, pageable);
+  }
 
-    public Page<Team> searchByRankLessThan(int rank, Pageable pageable) {
-        return repo.findByRankLessThan(rank, pageable);
-    }
+  public Page<Team> searchByRankLessThan(int rank, Pageable pageable) {
+    return repo.findByRankLessThan(rank, pageable);
+  }
 
-    public Page<Team> searchTopTeams(Pageable pageable) {
-        return repo.findTopTeams(pageable);
-    }
+  public Page<Team> searchTopTeams(Pageable pageable) {
+    return repo.findTopTeams(pageable);
+  }
 
-    public Page<Team> searchEliteTeams(String conf, int rank, Pageable pageable) {
-        return repo.findEliteTeams(conf, rank, pageable);
-    }
+  public Page<Team> searchEliteTeams(String conf, int rank, Pageable pageable) {
+    return repo.findEliteTeams(conf, rank, pageable);
+  }
 
 }

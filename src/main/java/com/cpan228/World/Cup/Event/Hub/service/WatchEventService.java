@@ -9,17 +9,17 @@ import java.util.List;
 @Service
 public class WatchEventService {
 
-    private final WatchEventRepository watchEventRepository;
+  private final WatchEventRepository watchEventRepository;
 
-    public WatchEventService(WatchEventRepository watchEventRepository) {
-        this.watchEventRepository = watchEventRepository;
-    }
+  public WatchEventService(WatchEventRepository watchEventRepository) {
+    this.watchEventRepository = watchEventRepository;
+  }
 
-    public List<WatchEvent> getWatchEvents() {
-        return watchEventRepository.findAll();
-    }
+  public List<WatchEvent> getWatchEvents() {
+    return watchEventRepository.findAll();
+  }
 
-    public void addWatchEvent(WatchEvent event) {
-        watchEventRepository.save(event);
-    }
+  public void addWatchEvent(WatchEvent event) {
+    watchEventRepository.save(event);
+  }
 }

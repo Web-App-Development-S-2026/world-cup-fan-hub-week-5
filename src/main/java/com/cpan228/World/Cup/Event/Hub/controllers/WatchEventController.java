@@ -15,40 +15,41 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class WatchEventController {
 
-    private final WatchEventService watchEventService;
-    private final MatchService matchService;
+  private final WatchEventService watchEventService;
+  private final MatchService matchService;
 
-    public WatchEventController(WatchEventService watchEventService, MatchService matchService) {
-        this.watchEventService = watchEventService;
-        this.matchService = matchService;
-    }
+  public WatchEventController(WatchEventService watchEventService, MatchService matchService) {
+    this.watchEventService = watchEventService;
+    this.matchService = matchService;
+  }
 
-    @GetMapping("/create-event")
-    public String displayCreateEvent(Model model) {
-        WatchEvent watchEvent = new WatchEvent();
-        watchEvent.setMatch(new Match());
-        model.addAttribute("watchEvent", watchEvent);
-        model.addAttribute("matches", matchService.getMatchList());
-        return "create-event";
-    }
+  @GetMapping("/create-event")
+  public String displayCreateEvent(Model model) {
+    WatchEvent watchEvent = new WatchEvent();
+    watchEvent.setMatch(new Match());
+    model.addAttribute("watchEvent", watchEvent);
+    model.addAttribute("matches", matchService.getMatchList());
+    return "create-event";
+  }
 
-    @PostMapping("/create-event")
-    public String createEvent(@Valid @ModelAttribute("watchEvent") WatchEvent watchEvent, BindingResult bindingResult, Model model) {
-        if (bindingResult.hasErrors()) {
-            model.addAttribute("matches", matchService.getMatchList());
-            return "create-event";
-        }
-        if (watchEvent.getMatch() != null && watchEvent.getMatch().getId() != null) {
-            Match match = matchService.getMatchById(watchEvent.getMatch().getId());
-            watchEvent.setMatch(match);
-        }
-        watchEventService.addWatchEvent(watchEvent);
-        return "redirect:/events";
+  @PostMapping("/create-event")
+  public String createEvent(@Valid @ModelAttribute("watchEvent") WatchEvent watchEvent, BindingResult bindingResult,
+      Model model) {
+    if (bindingResult.hasErrors()) {
+      model.addAttribute("matches", matchService.getMatchList());
+      return "create-event";
     }
+    if (watchEvent.getMatch() != null && watchEvent.getMatch().getId() != null) {
+      Match match = matchService.getMatchById(watchEvent.getMatch().getId());
+      watchEvent.setMatch(match);
+    }
+    watchEventService.addWatchEvent(watchEvent);
+    return "redirect:/events";
+  }
 
-    @GetMapping("/events")
-    public String displayEvents(Model model) {
-        model.addAttribute("events", watchEventService.getWatchEvents());
-        return "events";
-    }
+  @GetMapping("/events")
+  public String displayEvents(Model model) {
+    model.addAttribute("events", watchEventService.getWatchEvents());
+    return "events";
+  }
 }

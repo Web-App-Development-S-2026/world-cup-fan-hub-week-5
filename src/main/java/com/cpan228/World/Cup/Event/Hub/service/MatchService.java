@@ -1,6 +1,5 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
-
 import com.cpan228.World.Cup.Event.Hub.model.Match;
 import java.time.LocalDateTime;
 
@@ -16,28 +15,27 @@ import java.util.List;
 @Getter
 public class MatchService {
 
-    MatchRepository matchRepo;
+  MatchRepository matchRepo;
 
-    public MatchService(MatchRepository matchRepo) {
+  public MatchService(MatchRepository matchRepo) {
 
-        this.matchRepo = matchRepo;
+    this.matchRepo = matchRepo;
 
-    }
+  }
 
-    public void addMatch(Match match){
-        if(match.getStatus() == null || match.getStatus().isEmpty())
-            match.setStatus("SCHEDULED");
-        matchRepo.save(match);
+  public void addMatch(Match match) {
+    if (match.getStatus() == null || match.getStatus().isEmpty())
+      match.setStatus("SCHEDULED");
+    matchRepo.save(match);
 
-    }
+  }
 
-    public List<Match> getMatchList(){
-        return matchRepo.findAll();
-    }
+  public List<Match> getMatchList() {
+    return matchRepo.findAll();
+  }
 
-    public Match getMatchById(Long id) {
-        return matchRepo.findById(id).orElse(null);
-    }
+  public Match getMatchById(Long id) {
+    return matchRepo.findById(id).orElse(null);
+  }
 
 }
-

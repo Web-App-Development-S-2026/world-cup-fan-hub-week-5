@@ -1,116 +1,116 @@
 /*styles.css*/
 body {
-    background-color: #f4f6f9;
+  background-color: #f4f6f9;
 }
 
 .navbar {
-    background-color: #0F2B1D;
+  background-color: #0F2B1D;
 }
 
 .navbar-brand {
-    font-weight: bold;
-    color: #FFD700 !important;
+  font-weight: bold;
+  color: #FFD700 !important;
 }
 
 .nav-link {
-    color: #fff !important;
+  color: #fff !important;
 }
 
 .nav-link.active {
-    color: #FFD700 !important;
-    font-weight: bold;
+  color: #FFD700 !important;
+  font-weight: bold;
 }
 
 /* Home Page Specific */
 .team-card {
-    transition: transform 0.2s;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    background: #fff;
-    margin-bottom: 20px;
+  transition: transform 0.2s;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  margin-bottom: 20px;
 }
 
 .team-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
 }
 
 .flag-img {
-    height: 160px;
-    object-fit: cover;
-    border-bottom: 2px solid #eee;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 2px solid #eee;
 }
 
 /* About Page Specific */
 .about-card {
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    background: #fff;
-    padding: 40px;
-    margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  padding: 40px;
+  margin-top: 20px;
 }
 
 .host-badge {
-    background-color: #0F2B1D;
-    color: #FFD700;
-    font-size: 1.1rem;
-    padding: 10px 20px;
-    margin-right: 10px;
-    border-radius: 20px;
-    display: inline-block;
+  background-color: #0F2B1D;
+  color: #FFD700;
+  font-size: 1.1rem;
+  padding: 10px 20px;
+  margin-right: 10px;
+  border-radius: 20px;
+  display: inline-block;
 }
 
 /* Create Match Page Specific */
 .form-card {
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    background: #fff;
-    padding: 30px;
-    margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  background: #fff;
+  padding: 30px;
+  margin-top: 20px;
 }
 
 .btn-submit {
-    background-color: #0F2B1D;
-    color: #FFD700;
-    font-weight: bold;
-    border: none;
-    transition: all 0.2s;
+  background-color: #0F2B1D;
+  color: #FFD700;
+  font-weight: bold;
+  border: none;
+  transition: all 0.2s;
 }
 
 .btn-submit:hover {
-    background-color: #0d261a;
-    color: #fff;
+  background-color: #0d261a;
+  color: #fff;
 }
 
 /* Match List Page Specific */
 .match-card {
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    background: #fff;
-    margin-bottom: 20px;
-    border-left: 5px solid #0F2B1D;
-    transition: transform 0.2s;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  margin-bottom: 20px;
+  border-left: 5px solid #0F2B1D;
+  transition: transform 0.2s;
 }
 
 .match-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.12);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
 }
 
 .team-flag {
-    width: 50px;
-    height: 33px;
-    object-fit: cover;
-    border: 1px solid #ddd;
-    border-radius: 4px;
+  width: 50px;
+  height: 33px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  border-radius: 4px;
 }
 
 .match-time {
-    font-size: 0.9rem;
-    color: #6c757d;
+  font-size: 0.9rem;
+  color: #6c757d;
 }
 
 .match-status {
-    font-weight: bold;
+  font-weight: bold;
 }

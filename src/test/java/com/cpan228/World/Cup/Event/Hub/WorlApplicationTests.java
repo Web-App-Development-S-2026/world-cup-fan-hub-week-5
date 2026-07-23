@@ -16,57 +16,56 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class WorlApplicationTests {
 
-    private MockMvc mockMvc;
+  private MockMvc mockMvc;
 
-    @Mock
-    private WatchEventService watchEventService;
+  @Mock
+  private WatchEventService watchEventService;
 
-    @Mock
-    private MatchService matchService;
+  @Mock
+  private MatchService matchService;
 
-    @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-        WatchEventController controller = new WatchEventController(watchEventService, matchService);
-        
-        LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
-        validator.afterPropertiesSet();
-        
-        org.springframework.web.servlet.view.InternalResourceViewResolver viewResolver = 
-                new org.springframework.web.servlet.view.InternalResourceViewResolver();
-        viewResolver.setPrefix("/templates/");
-        viewResolver.setSuffix(".html");
-        
-        mockMvc = MockMvcBuilders.standaloneSetup(controller)
-                .setValidator(validator)
-                .setViewResolvers(viewResolver)
-                .build();
-    }
+  @BeforeEach
+  void setUp() {
+    MockitoAnnotations.openMocks(this);
+    WatchEventController controller = new WatchEventController(watchEventService, matchService);
 
-    @Test
-    void testCreateEventValidationErrors() throws Exception {
-        mockMvc.perform(post("/create-event")
-                .param("title", "")
-                .param("venue", "")
-                .param("capacity", "-5")
-                .param("eventTime", "2020-01-01T12:00"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("create-event"))
-                .andExpect(model().attributeHasFieldErrors("watchEvent", "title"))
-                .andExpect(model().attributeHasFieldErrors("watchEvent", "venue"))
-                .andExpect(model().attributeHasFieldErrors("watchEvent", "capacity"))
-                .andExpect(model().attributeHasFieldErrors("watchEvent", "eventTime"));
-    }
+    LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
+    validator.afterPropertiesSet();
 
-    @Test
-    void testCreateEventSuccess() throws Exception {
-        mockMvc.perform(post("/create-event")
-                .param("title", "Grand Finale Watch Party")
-                .param("venue", "MetLife Stadium")
-                .param("capacity", "100")
-                .param("eventTime", "2026-08-15T18:00")
-                .param("match.id", "1"))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/events"));
-    }
+    org.springframework.web.servlet.view.InternalResourceViewResolver viewResolver = new org.springframework.web.servlet.view.InternalResourceViewResolver();
+    viewResolver.setPrefix("/templates/");
+    viewResolver.setSuffix(".html");
+
+    mockMvc = MockMvcBuilders.standaloneSetup(controller)
+        .setValidator(validator)
+        .setViewResolvers(viewResolver)
+        .build();
+  }
+
+  @Test
+  void testCreateEventValidationErrors() throws Exception {
+    mockMvc.perform(post("/create-event")
+        .param("title", "")
+        .param("venue", "")
+        .param("capacity", "-5")
+        .param("eventTime", "2020-01-01T12:00"))
+        .andExpect(status().isOk())
+        .andExpect(view().name("create-event"))
+        .andExpect(model().attributeHasFieldErrors("watchEvent", "title"))
+        .andExpect(model().attributeHasFieldErrors("watchEvent", "venue"))
+        .andExpect(model().attributeHasFieldErrors("watchEvent", "capacity"))
+        .andExpect(model().attributeHasFieldErrors("watchEvent", "eventTime"));
+  }
+
+  @Test
+  void testCreateEventSuccess() throws Exception {
+    mockMvc.perform(post("/create-event")
+        .param("title", "Grand Finale Watch Party")
+        .param("venue", "MetLife Stadium")
+        .param("capacity", "100")
+        .param("eventTime", "2026-08-15T18:00")
+        .param("match.id", "1"))
+        .andExpect(status().is3xxRedirection())
+        .andExpect(redirectedUrl("/events"));
+  }
 }

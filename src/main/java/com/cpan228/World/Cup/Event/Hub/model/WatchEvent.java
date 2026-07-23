@@ -19,27 +19,27 @@ import java.time.LocalDateTime;
 @Table(name = "WATCH_EVENTS")
 public class WatchEvent {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @NotBlank(message = "Title cannot be blank")
-    private String title;
+  @NotBlank(message = "Title cannot be blank")
+  private String title;
 
-    @NotBlank(message = "Venue cannot be blank")
-    private String venue;
-    
-    @NotNull(message = "Event time is required")
-    @FutureOrPresent(message = "Event time must be in the present or future")
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
-    private LocalDateTime eventTime;
-    
-    @NotNull(message = "Capacity is required")
-    @Min(value = 1, message = "Capacity must be at least 1")
-    private Integer capacity;
+  @NotBlank(message = "Venue cannot be blank")
+  private String venue;
 
-    @ManyToOne
-    @JoinColumn(name = "match_id")
-    private Match match;
+  @NotNull(message = "Event time is required")
+  @FutureOrPresent(message = "Event time must be in the present or future")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  private LocalDateTime eventTime;
+
+  @NotNull(message = "Capacity is required")
+  @Min(value = 1, message = "Capacity must be at least 1")
+  private Integer capacity;
+
+  @ManyToOne
+  @JoinColumn(name = "match_id")
+  private Match match;
 
 }

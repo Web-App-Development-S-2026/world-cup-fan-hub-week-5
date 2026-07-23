@@ -7,7 +7,7 @@ import org.springframework.data.repository.CrudRepository;
 import java.util.List;
 
 public interface MatchRepository extends CrudRepository<Match, Long> {
-    @Override
-    public List<Match> findAll();
+  @Override
+  public List<Match> findAll();
 
 }

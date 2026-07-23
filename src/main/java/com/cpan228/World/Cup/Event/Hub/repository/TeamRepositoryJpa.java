@@ -11,22 +11,22 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface TeamRepositoryJpa extends JpaRepository<Team, Long> {
-    @Override
-    List<Team> findAll();
+  @Override
+  List<Team> findAll();
 
-    // Finding teams by confederation
-    List<Team> findByConfederation(String conf);
+  // Finding teams by confederation
+  List<Team> findByConfederation(String conf);
 
-    Page<Team> findByRankLessThan(int rank, Pageable pageable);
+  Page<Team> findByRankLessThan(int rank, Pageable pageable);
 
-    Page<Team> findByNameContainingIgnoreCase(String str, Pageable pageable);
+  Page<Team> findByNameContainingIgnoreCase(String str, Pageable pageable);
 
-    // Uses entity class 'Team' and property 'confederation' (not TEAM table /
-    // confederation column)
-    @Query("SELECT t FROM Team t WHERE t.confederation = :conf AND t.rank < :maxRank ORDER BY t.name ASC")
-    Page<Team> findEliteTeams(@Param("conf") String confederation, @Param("maxRank") int maxRank, Pageable pageable);
+  // Uses entity class 'Team' and property 'confederation' (not TEAM table /
+  // confederation column)
+  @Query("SELECT t FROM Team t WHERE t.confederation = :conf AND t.rank < :maxRank ORDER BY t.name ASC")
+  Page<Team> findEliteTeams(@Param("conf") String confederation, @Param("maxRank") int maxRank, Pageable pageable);
 
-    @Query("SELECT t FROM Team t Order by t.rank ASC")
-    Page<Team> findTopTeams(Pageable pageable);
+  @Query("SELECT t FROM Team t Order by t.rank ASC")
+  Page<Team> findTopTeams(Pageable pageable);
 
 }
