@@ -1,6 +1,7 @@
 package com.cpan228.World.Cup.Event.Hub;
 
 import com.cpan228.World.Cup.Event.Hub.controllers.WatchEventController;
+import com.cpan228.World.Cup.Event.Hub.repository.WatchEventRepository;
 import com.cpan228.World.Cup.Event.Hub.service.MatchService;
 import com.cpan228.World.Cup.Event.Hub.service.WatchEventService;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,10 +25,13 @@ class WorlApplicationTests {
     @Mock
     private MatchService matchService;
 
+    @Mock
+    private WatchEventRepository watchEventRepository;
+
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        WatchEventController controller = new WatchEventController(watchEventService, matchService);
+        WatchEventController controller = new WatchEventController(watchEventService, matchService, watchEventRepository);
         
         LocalValidatorFactoryBean validator = new LocalValidatorFactoryBean();
         validator.afterPropertiesSet();
