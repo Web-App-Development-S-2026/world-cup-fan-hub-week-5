@@ -5,12 +5,19 @@ import com.cpan228.World.Cup.Event.Hub.model.WatchEvent;
 import com.cpan228.World.Cup.Event.Hub.service.MatchService;
 import com.cpan228.World.Cup.Event.Hub.service.WatchEventService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.Set;
 
 @Controller
 public class WatchEventController {
@@ -18,7 +25,10 @@ public class WatchEventController {
     private final WatchEventService watchEventService;
     private final MatchService matchService;
 
-    public WatchEventController(WatchEventService watchEventService, MatchService matchService) {
+    public WatchEventController(
+            WatchEventService watchEventService,
+            MatchService matchService
+    ) {
         this.watchEventService = watchEventService;
         this.matchService = matchService;
     }
@@ -27,28 +37,148 @@ public class WatchEventController {
     public String displayCreateEvent(Model model) {
         WatchEvent watchEvent = new WatchEvent();
         watchEvent.setMatch(new Match());
+
         model.addAttribute("watchEvent", watchEvent);
         model.addAttribute("matches", matchService.getMatchList());
+
         return "create-event";
     }
 
     @PostMapping("/create-event")
-    public String createEvent(@Valid @ModelAttribute("watchEvent") WatchEvent watchEvent, BindingResult bindingResult, Model model) {
+    public String createEvent(
+            @Valid @ModelAttribute("watchEvent") WatchEvent watchEvent,
+            BindingResult bindingResult,
+            Model model
+    ) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("matches", matchService.getMatchList());
             return "create-event";
         }
-        if (watchEvent.getMatch() != null && watchEvent.getMatch().getId() != null) {
-            Match match = matchService.getMatchById(watchEvent.getMatch().getId());
+
+        if (watchEvent.getMatch() != null
+                && watchEvent.getMatch().getId() != null) {
+
+            Match match = matchService.getMatchById(
+                    watchEvent.getMatch().getId()
+            );
+
             watchEvent.setMatch(match);
         }
+
         watchEventService.addWatchEvent(watchEvent);
+
         return "redirect:/events";
     }
 
     @GetMapping("/events")
-    public String displayEvents(Model model) {
-        model.addAttribute("events", watchEventService.getWatchEvents());
+    public String displayEvents(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(defaultValue = "ASC") String direction,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "all") String filterType,
+            Model model
+    ) {
+        // Prevent invalid page and size values
+        page = Math.max(page, 0);
+        size = Math.max(size, 1);
+
+        // Only allow sorting by fields that exist in WatchEvent
+        Set<String> allowedSortFields = Set.of(
+                "id",
+                "title",
+                "venue",
+                "capacity",
+                "eventTime"
+        );
+
+        if (!allowedSortFields.contains(sort)) {
+            sort = "id";
+        }
+
+        // Prevent invalid direction values
+        Sort.Direction sortDirection;
+
+        try {
+            sortDirection = Sort.Direction.fromString(direction);
+        } catch (IllegalArgumentException exception) {
+            sortDirection = Sort.Direction.ASC;
+            direction = "ASC";
+        }
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(sortDirection, sort)
+        );
+
+        Page<WatchEvent> eventPage;
+
+        String cleanSearch = search == null
+                ? ""
+                : search.trim();
+
+        if ("title".equalsIgnoreCase(filterType)
+                && !cleanSearch.isEmpty()) {
+
+            eventPage = watchEventService.searchByTitle(
+                    cleanSearch,
+                    pageable
+            );
+
+        } else if ("capacity".equalsIgnoreCase(filterType)) {
+
+            int capacity = 0;
+
+            try {
+                capacity = Integer.parseInt(cleanSearch);
+            } catch (NumberFormatException exception) {
+                // Assignment says invalid capacity should default to zero
+            }
+
+            eventPage = watchEventService.searchByCapacity(
+                    capacity,
+                    pageable
+            );
+
+        } else if ("largest".equalsIgnoreCase(filterType)) {
+
+            eventPage = watchEventService.getLargestEvents(pageable);
+
+        } else if ("venueCapacity".equalsIgnoreCase(filterType)) {
+
+            // Fixed minimum capacity required by the assignment
+            int minimumCapacity = 10;
+
+            eventPage = watchEventService.searchByVenueAndCapacity(
+                    cleanSearch,
+                    minimumCapacity,
+                    pageable
+            );
+
+        } else {
+
+            eventPage = watchEventService.getWatchEvents(pageable);
+        }
+
+        // Current page content
+        model.addAttribute("events", eventPage.getContent());
+
+        // Pagination information
+        model.addAttribute("totalPages", eventPage.getTotalPages());
+        model.addAttribute("totalElements", eventPage.getTotalElements());
+        model.addAttribute("currentPage", eventPage.getNumber());
+        model.addAttribute("pageSize", eventPage.getSize());
+        model.addAttribute("hasPrevious", eventPage.hasPrevious());
+        model.addAttribute("hasNext", eventPage.hasNext());
+
+        // Preserve the selected controls in the HTML
+        model.addAttribute("search", search);
+        model.addAttribute("sort", sort);
+        model.addAttribute("direction", direction);
+        model.addAttribute("filterType", filterType);
+
         return "events";
     }
 }
