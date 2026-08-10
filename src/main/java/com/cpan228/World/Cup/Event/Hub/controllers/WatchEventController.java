@@ -12,6 +12,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.web.bind.annotation.RequestParam;
+
 @Controller
 public class WatchEventController {
 
@@ -47,8 +53,35 @@ public class WatchEventController {
     }
 
     @GetMapping("/events")
-    public String displayEvents(Model model) {
-        model.addAttribute("events", watchEventService.getWatchEvents());
+    public String displayEvents(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @RequestParam(defaultValue = "id") String sort,
+            @RequestParam(defaultValue = "ASC") String direction,
+            Model model) {
+
+        Sort.Direction sortDir = Sort.Direction.fromString(direction);
+
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(sortDir, sort)
+        );
+
+        Page<WatchEvent> eventPage =
+                watchEventService.getWatchEvents(pageable);
+
+        model.addAttribute("events", eventPage.getContent());
+        model.addAttribute("totalPages", eventPage.getTotalPages());
+        model.addAttribute("totalElements", eventPage.getTotalElements());
+        model.addAttribute("pageSize", size);
+        model.addAttribute("currentPage", page);
+        model.addAttribute("hasPrevious", eventPage.hasPrevious());
+        model.addAttribute("hasNext", eventPage.hasNext());
+
+        model.addAttribute("sort", sort);
+        model.addAttribute("direction", direction);
+
         return "events";
     }
 }
