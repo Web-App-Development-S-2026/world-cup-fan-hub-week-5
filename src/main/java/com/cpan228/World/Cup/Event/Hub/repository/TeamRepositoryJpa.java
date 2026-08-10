@@ -1,6 +1,6 @@
 package com.cpan228.World.Cup.Event.Hub.repository;
 
-import com.cpan228.World.Cup.Event.Hub.model.Team;
+import  com.cpan228.World.Cup.Event.Hub.model.Team;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -17,8 +17,9 @@ public interface TeamRepositoryJpa extends JpaRepository<Team, Long> {
     // Finding teams by confederation
     List<Team> findByConfederation(String conf);
 
+    // this is a derived query
     Page<Team> findByRankLessThan(int rank, Pageable pageable);
-
+    // This is a derived query
     Page<Team> findByNameContainingIgnoreCase(String str, Pageable pageable);
 
     // Uses entity class 'Team' and property 'confederation' (not TEAM table /
