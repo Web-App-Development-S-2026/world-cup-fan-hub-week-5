@@ -1,5 +1,4 @@
 package com.cpan228.World.Cup.Event.Hub.repository;
-
 import com.cpan228.World.Cup.Event.Hub.model.WatchEvent;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
